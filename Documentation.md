@@ -48,19 +48,33 @@ In addition to the control file, GrowClust3D requires four different input files
 3. A differential time file with cross-correlation measurements from pairs of earthquakes
 4. A 1D velocity model to ray trace *or* set of travel time grids
 
-Allowable formats for items (1), (2), and (3) are described above. For item (4), if one is using a 1D velocity model and the GrowClust3D ray-tracer, the text file should have three columns: `depth Vp Vs`. Each line of the velocity model input file corresponds to a depth must have three columns (read in free format):
+Allowable formats for items (1), (2), and (3) are described above. All three are text files; custom binary formats are no longer supported but can be implemented by the user if needed.
+
+For item (4), if one is using a 1D velocity model and the GrowClust3D ray-tracer, the text file should have three columns: `depth Vp Vs`. Each line of the velocity model input file corresponds to a depth must have three columns (read in free format):
 
 \begin{center}\textbf{ DEPTH(km) $\qquad$ Vp(km/s) $\qquad$ Vs(km/s) } \end{center} 
 
 If the S-phase velocity Vs is unknown, set that field to 0.0 in the input file, and the program will infer the appropriate Vs from Vp and the parameter Vp/Vs ratio specified in the control file. In generating the travel time tables, GrowClust performs linear interpolation to subsample the input velocity model at regular but finely spaced intervals between the input depth points. To preserve ``layer-cake'' structure, one must craft the input file accordingly. As a simple example, a 3-layer model with Vp of 4.0, 5.0, and 6.0 km/s at layer (top) depths of 0.0, 5.0, and 10.0 km should be input as:
-`
+
+```
  0.0 3.0 0.0 
  5.0 3.0 0.0
  5.0 4.0 0.0
 10.0 4.0 0.0
 10.0 5.0 0.0
-`
-[more to come]
+```
+
+The first two lines correspond to the top layer, the next two to the second layer, and the last one to the bottom layer (a halfspace). In contrast, a model of
+
+```
+ 0.0 3.0 0.0
+ 5.0 4.0 0.0
+10.0 5.0 0.0
+```
+
+implies a linear velocity gradient between the depth points 0.0, 5.0, and 10.0 km.
+
+If instead one is using pre-computed travel time grids, these need to be in [NonLinLoc] (https://github.com/alomax/NonLinLoc) format with a consistent map projection to the one specified in the control file. These can be grids corresponding to 1D or 3D velocity models, and there should be one file for each station/phase combination where there is a differential time measurement.
 
 # Output Files
 
