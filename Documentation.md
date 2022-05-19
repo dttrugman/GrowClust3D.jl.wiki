@@ -34,7 +34,7 @@ The control file needs to include the following information, in order. Comment l
 
 `yr mon day hr min sec lat lon dep mag eh ez rms evid`
 
-Formats 2 and 3 are detailed in the [original documentation.](https://github.com/dttrugman/GrowClust/blob/master/GrowClust_UserGuide.pdf).
+Note that the error information (`eh ez rms`) is not used by the algorithm. Formats 2 and 3 are detailed in the [original documentation.](https://github.com/dttrugman/GrowClust/blob/master/GrowClust_UserGuide.pdf).
 
 2. 
 
