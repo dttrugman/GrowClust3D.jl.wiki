@@ -30,15 +30,13 @@ Once you have a GrowClust3D script to run (e.g. `my_example.jl`) and an control 
 
 The control file needs to include the following information, in order. Comment lines are denoted with a leading "*" and are ignored, as are empty / blank lines. Most of the lines correspond to information analogous to the control files used by the original Fortran90 release. In numerical order, the lines should specify: 
 
-1. The event list format. This should be an integer between 1 and 3 that indicate how the input catalog columns are formatted. The default value is 1, this format is used in the example problems:
+1. The event list format. This should be an integer between 1 and 3 that indicate how the input catalog columns are formatted. The default value is 1, this format is used for the cases presented in the `/examples` repository:
 
-`yr mon day hr min sec lat lon dep mag eh ez rms evid`
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `yr mon day hr min sec lat lon dep mag eh ez rms evid`
 
-Note that the error information (`eh ez rms`) is not used by the algorithm. Formats 2 and 3 are detailed in the [original documentation](https://github.com/dttrugman/GrowClust/blob/master/GrowClust_UserGuide.pdf).
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Note that the error information (`eh ez rms`) is not used by the algorithm; these fields can be safely set to zero or NaN if unknown. Formats 2 and 3 are detailed in the [original documentation](https://github.com/dttrugman/GrowClust/blob/master/GrowClust_UserGuide.pdf).
 
-2. 
-
-[more to come]
+2. [more to come]
 
 # Input Files
 
@@ -50,11 +48,9 @@ In addition to the control file, GrowClust3D requires four different input files
 
 Allowable formats for items (1), (2), and (3) are described above. All three are text files; custom binary formats are no longer supported but can be implemented by the user if needed.
 
-For item (4), if one is using a 1D velocity model and the GrowClust3D ray-tracer, the text file should have three columns: `depth Vp Vs`. Each line of the velocity model input file corresponds to a depth must have three columns (read in free format):
+For item (4), if one is using a 1D velocity model and the GrowClust3D ray-tracer, the text file should have three columns: `depth Vp Vs` specifying the top of a layer (km), the P-wave velocity (km/s) of that layer, and the S-wave velocity of that layer. If the S-wave velocity is unknown, set that field to 0.0 in the input file, and the program will infer the appropriate Vs from Vp and the  Vp/Vs ratio specified in the control file. 
 
-\begin{center}\textbf{ DEPTH(km) $\qquad$ Vp(km/s) $\qquad$ Vs(km/s) } \end{center} 
-
-If the S-phase velocity Vs is unknown, set that field to 0.0 in the input file, and the program will infer the appropriate Vs from Vp and the parameter Vp/Vs ratio specified in the control file. In generating the travel time tables, GrowClust performs linear interpolation to subsample the input velocity model at regular but finely spaced intervals between the input depth points. To preserve ``layer-cake'' structure, one must craft the input file accordingly. As a simple example, a 3-layer model with Vp of 4.0, 5.0, and 6.0 km/s at layer (top) depths of 0.0, 5.0, and 10.0 km should be input as:
+In generating the travel time tables, GrowClust performs linear interpolation to subsample the input velocity model at regular but finely spaced intervals between the input depth points. To preserve ``layer-cake'' structure, one must craft the input file accordingly. As a simple example, a 3-layer model with Vp of 4.0, 5.0, and 6.0 km/s at layer (top) depths of 0.0, 5.0, and 10.0 km should be input as:
 
 ```
  0.0 3.0 0.0 
@@ -78,7 +74,24 @@ If instead one is using pre-computed travel time grids, these need to be in [Non
 
 # Output Files
 
-[more to come]
+GrowClust generates four output files, two of which are optional.
+
+1. An output relocated catalog
+2. A log file containing run information and statistics
+3. Optional: A cluster file with events and relative positions grouped by cluster
+4. Optional: A bootstrapping file with a detailed breakdown of event locations for each bootstrap resampling.
+
+The most important output file to understand is item (1). Each line of the file corresponds to a different event. The format is the same as in the original Fortran90 release:
+
+* `yr mon day hr min sec`: relocated origin time (columns 1-6)
+* `evid`: event ID (column 7)
+* `latR lonR depR`: relocated latitude, longitude and depth (decimal degrees and km; columns 8-10)
+* `mag`: event magnitude (column 11)
+* `qID cID nbranch`: event serial ID number, cluster serial ID number, total number of events in this cluster (columns 12-14)
+* `qnpair qndiffP qndiffS`: number of event pairs, P-phase differential times, and S-phase differential times used to relocate this event (columns 15--17)
+* `rmsP rmsS`: RMS residual differential times for this event for P-phases and S-phases (s; columns 18-19)
+* `eh ez et`: estimated location errors in horizontal (km), vertical (km), and origin time (s; columns 20-22)
+* `latC lonC depC`: initial (catalog) latitude, longitude and depth (decimal degrees and km; columns 23-25)
 
 # Running the Program
 
