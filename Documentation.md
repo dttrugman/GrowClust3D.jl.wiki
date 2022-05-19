@@ -42,6 +42,11 @@ Note that the error information (`eh ez rms`) is not used by the algorithm. Form
 
 # Input Files
 
+In addition to the control file, GrowClust requires four different input files:
+1. A initial event catalog that lists the starting location of each earthquake
+2. A station list with the geographic location of each station with a differential travel time measurement
+3. A cross-correlation file
+
 [more to come]
 
 # Output Files
