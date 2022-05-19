@@ -38,11 +38,19 @@ Formats 2 and 3 are detailed in the [original documentation.](https://github.com
 
 2. 
 
+[more to come]
+
 # Input Files
+
+[more to come]
 
 # Running the Program
 
+[more to come]
+
 # Output Files
+
+[more to come]
 
 # Examples
 
