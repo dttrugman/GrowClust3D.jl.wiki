@@ -28,9 +28,9 @@ Once you have a GrowClust3D script to run (e.g. `my_example.jl`) and an control 
 
 `julia my_example.jl example.inp`
 
-The control file needs to include the following information, in order. Comment lines are denoted with a leading "#" and are ignored. Most of the lines are similar to the original release:
+The control file needs to include the following information, in order. Comment lines are denoted with a leading "*" and are ignored, as are empty / blank lines. Most of the lines correspond to information analogous to the control files used by the original Fortran90 release. In numerical order, the lines should specify: 
 
-1. 
+1. The event list format. This should be an integer between 1 and 3 that indicate how the input catalog columns are formatted. The specifics are available in the [original documentation.](https://github.com/dttrugman/GrowClust/blob/master/GrowClust_UserGuide.pdf).
 
 
 # Input Files
