@@ -22,6 +22,17 @@ Then GrowClust3D can be activated within a Julia script just like any other pack
 
 # Algorithm Control File
 
+This a text file that is used to specify the file paths and run parameters for GrowClust3D problem. The convention is to denote the file with a ".inp" extension. There are several example .inp files with different configurations listed in the /examples directory of the GitHub repository.
+
+Once you have a GrowClust3D script to run (e.g. `my_example.jl`) and an control file (e.g. `example.inp`, you run the program in the command line using syntax like:
+
+`julia my_example.jl example.inp`
+
+The control file needs to include the following information, in order. Comment lines are denoted with a leading "#" and are ignored. Most of the lines are similar to the original release:
+
+1. 
+
+
 # Input Files
 
 # Running the Program
