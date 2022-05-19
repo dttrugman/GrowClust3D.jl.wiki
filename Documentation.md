@@ -22,7 +22,7 @@ Then GrowClust3D can be activated within a Julia script just like any other pack
 
 # Algorithm Control File
 
-This a text file that is used to specify the file paths and run parameters for GrowClust3D problem. The convention is to denote the file with a ".inp" extension. There are several example .inp files with different configurations listed in the /examples directory of the GitHub repository.
+This a text file that is used to specify the file paths and run parameters for GrowClust3D problem. The convention is to denote the file with a ".inp" extension. There are several example .inp files with different configurations listed in the `/examples` directory of the GitHub repository.
 
 Once you have a GrowClust3D script to run (e.g. `my_example.jl`) and an control file (e.g. `example.inp`, you run the program in the command line using syntax like:
 
@@ -61,7 +61,7 @@ For most users, Julia scripts listed in the `/examples` repository can be used w
 * Bootstrap resampling runs for uncertainty quantification (optional)
 * Writing output files and logging run statistics
 
-The example scripts are broadly similar with only minor differences based on the problem setup. Two of the scripts are simple examples of serial programming without bootstrapping for uncertainty quantification. One of these emulates the classic Fortran90 implementation with 1D layered velocity models, and can be used with either internal ray tracing or with pre-computed NonLinLoc travel time grids. These two example cases can be run using the commands:
+The example scripts are broadly similar with only minor differences based on the problem setup. Two of the scripts are simple examples of serial programming without bootstrapping for uncertainty quantification. One of these emulates the classic Fortran90 implementation with 1D layered velocity models, and can be used with either internal ray tracing or with pre-computed [NonLinLoc] (https://github.com/alomax/NonLinLoc) travel time grids. These two example cases can be run using the commands:
 
 `julia run_growclust_classic1D.jl example.trace1D.inp`
 
