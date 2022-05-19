@@ -42,11 +42,24 @@ Note that the error information (`eh ez rms`) is not used by the algorithm. Form
 
 # Input Files
 
-In addition to the control file, GrowClust requires four different input files:
+In addition to the control file, GrowClust3D requires four different input files:
 1. A initial event catalog that lists the starting location of each earthquake
 2. A station list with the geographic location of each station with a differential travel time measurement
-3. A cross-correlation file
+3. A differential time file with cross-correlation measurements from pairs of earthquakes
+4. A 1D velocity model to ray trace *or* set of travel time grids
 
+Allowable formats for items (1), (2), and (3) are described above. For item (4), if one is using a 1D velocity model and the GrowClust3D ray-tracer, the text file should have three columns: `depth Vp Vs`. Each line of the velocity model input file corresponds to a depth must have three columns (read in free format):
+
+\begin{center}\textbf{ DEPTH(km) $\qquad$ Vp(km/s) $\qquad$ Vs(km/s) } \end{center} 
+
+If the S-phase velocity Vs is unknown, set that field to 0.0 in the input file, and the program will infer the appropriate Vs from Vp and the parameter Vp/Vs ratio specified in the control file. In generating the travel time tables, GrowClust performs linear interpolation to subsample the input velocity model at regular but finely spaced intervals between the input depth points. To preserve ``layer-cake'' structure, one must craft the input file accordingly. As a simple example, a 3-layer model with Vp of 4.0, 5.0, and 6.0 km/s at layer (top) depths of 0.0, 5.0, and 10.0 km should be input as:
+`
+ 0.0 3.0 0.0 
+ 5.0 3.0 0.0
+ 5.0 4.0 0.0
+10.0 4.0 0.0
+10.0 5.0 0.0
+`
 [more to come]
 
 # Output Files
