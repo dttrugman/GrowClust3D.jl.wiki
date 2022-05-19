@@ -44,17 +44,23 @@ Note that the error information (`eh ez rms`) is not used by the algorithm. Form
 
 [more to come]
 
-# Running the Program
-
-[more to come]
-
 # Output Files
 
 [more to come]
 
-# Examples
+# Running the Program
 
-The examples/ directory has four different Julia scripts. Two of the scripts are simple examples of serial programming without bootstrapping for uncertainty quantification. One of these emulates the classic Fortran90 implementation with 1D layered velocity models, and can be used with either internal ray tracing or with pre-computed NonLinLoc travel time grids. These two example cases can be run using the commands:
+For most users, Julia scripts listed in the `/examples` repository can be used with only minor (if any) modification. Each script consists of the Julia code that executes the same basic set of steps:
+* Reading in the algorithm control file and its parameters
+* Parsing and organizing input files (event and station lists, travel time data)
+* Projecting geographic data into an appropriate coordinate system
+* Ray-tracing or reading in pre-computed travel time grids for each station
+* Computing event pair similarity factors
+* Running the core clustering and relocation algorithm
+* Bootstrap resampling for uncertainty quantification (optional)
+* Writing output files and run logs
+
+The example scripts are broadly similar with only minor differences based on the problem setup. Two of the scripts are simple examples of serial programming without bootstrapping for uncertainty quantification. One of these emulates the classic Fortran90 implementation with 1D layered velocity models, and can be used with either internal ray tracing or with pre-computed NonLinLoc travel time grids. These two example cases can be run using the commands:
 
 `julia run_growclust_classic1D.jl example.trace1D.inp`
 
@@ -76,5 +82,6 @@ or
 
 or
 
-
 In the multithreaded example, I specified the use of 8 threads, while the multiprocessing example uses 8 processors. Generally, if sufficient resources are available, multiprocessing will be faster than multithreading (especially for large datasets) due to memory considerations. For most use cases, the computational overhead in transfering data to the additional processors is negligible compared to additional compute power. Note that these two parallelized versions are written for 1D velocity models but it is straightforward to convert them to 3D travel time grids using the `run_growclust_nllgrid3D.jl` as a guide.
+
+More advanced users could also modify the source code directly to customize input or output formats, or adjust program definitions like those for the event pair similarity metric, for example.
