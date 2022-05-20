@@ -30,13 +30,55 @@ Once you have a GrowClust3D script to run (e.g. `my_example.jl`) and an control 
 
 The control file needs to include the following information, in order. Comment lines are denoted with a leading "*" and are ignored, as are empty / blank lines. Most of the lines correspond to information analogous to the control files used by the original Fortran90 release. In numerical order, the lines should specify: 
 
-1. The event list format. This should be an integer between 1 and 3 that indicate how the input catalog columns are formatted. The default value is 1, this format is used for the cases presented in the `/examples` repository:
+1. The input event list format. This should be an integer between 1 and 3 that indicate how the input catalog columns are formatted. The default value is 1, this format is used for the cases presented in the `/examples` repository. The possible formats are: 
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `yr mon day hr min sec lat lon dep mag eh ez rms evid`
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `yr mon day hr min sec lat lon dep mag errh errz rms evid`
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Note that the error information (`eh ez rms`) is not used by the algorithm; these fields can be safely set to zero or NaN if unknown. Formats 2 and 3 are detailed in the [original documentation](https://github.com/dttrugman/GrowClust/blob/master/GrowClust_UserGuide.pdf).
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Note that the error information (`errh errz rms`) is not used by the algorithm; these fields can be safely set to zero or NaN if unknown. Magnitude information is preserved in the output files. Formats 2 and 3 are detailed in the [original documentation](https://github.com/dttrugman/GrowClust/blob/master/GrowClust_UserGuide.pdf).
 
-2. [more to come]
+2. File path to the input event list.
+
+3. Input station list format. This should be an integer, 1 or 2, where:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1 --> `sname lat lon`
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 2 --> `sname lat lon elev`
+
+Here longitude and latitude should be in decimal degrees, the station name should not include spaces, and elevations should be in meters. If you select option one, all stations will be assumed to be at 0 elevation.
+
+4. File path to the input station list.
+
+5. Cross-correlation data formats.
+
+6. File path to the cross-correlation data.
+
+7. Travel time table source.
+
+8. Velocity model information.
+
+9. Travel time grid directory.
+
+10. Projection information.
+
+11. Ray tracing information.
+
+12. Travel time grid information: vertical.
+
+13. Travel time grid information: lateral.
+
+14. Cross-correlation parameters: part 1.
+
+15. Cross-correlation parameters: part 2.
+
+16. Bootstrapping information.
+
+17. Name/path of output catalog file.
+
+18. Name/path of output cluster file (can be NONE).
+
+19. Name/path of output log file.
+
+20. Name/path of output bootstrap file (can be NONE).
+
 
 # Input Files
 
