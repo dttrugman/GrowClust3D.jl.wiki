@@ -8,7 +8,9 @@ GrowClust3D is a new-and-improved Julia implementation of [GrowClust](https://do
 * the refinement of several program defaults and definitions to improve algorithm robustness
 * and more yet to come!
 
-If you use GrowClust3D in your work, please take care to cite our upcoming manuscript: Trugman et al., Seismological Research Letters (2022). Full publication details will be updated after peer review.
+The 3D relocation capabilities comes through integration and compatability with those produced by NonLinLoc (https://github.com/alomax/NonLinLoc), which allows for self-consistency between absolute and relative relocation estimates.
+
+If you use GrowClust3D in your work, please take care to cite our upcoming manuscript: Trugman et al., *Seismological Research Letters* (2022). Full publication details will be updated after peer review.
 
 # Installation
 
@@ -24,7 +26,7 @@ Then GrowClust3D can be activated within a Julia script just like any other pack
 
 This a text file that is used to specify the file paths and run parameters for GrowClust3D problem. The convention is to denote the file with a ".inp" extension. There are several example .inp files with different configurations listed in the `/examples` directory of the GitHub repository.
 
-Once you have a GrowClust3D script to run (e.g. `my_example.jl`) and an control file (e.g. `example.inp`, you run the program in the command line using syntax like:
+Once you have a GrowClust3D script to run (e.g. `my_example.jl`) and an control file (e.g. `example.inp`), you run the program in the command line using syntax like:
 
 `julia my_example.jl example.inp`
 
@@ -71,7 +73,7 @@ An example would be the following:<br><br>
 6. File path to the cross-correlation data.
 
 7. Travel time table mode.<br><br>
-This should either be "trace" if you would like GrowClust3D to perform ray tracing with a 1D model (comparable to the original GrowClust software or "nllgrid" if you would like to use precomputed travel time grids from NonLinLoc. These modes will control the required information in some of the subsequent lines. 
+This should either be "trace" if you would like GrowClust3D to perform ray tracing with a 1D model (comparable to the original GrowClust software or "nllgrid" if you would like to use precomputed travel time grids from NonLinLoc (https://github.com/alomax/NonLinLoc). These modes will control the required information in some of the subsequent lines. 
 
 8. Velocity model name.<br><br>
 In "trace" mode (see item 7 above), this should specify a file name for a 1D model to ray trace. In "nllgrid" mode, this should be the name of the velocity model used by NonLinLoc to create the grids (this name is part of the default file extension).
@@ -80,7 +82,7 @@ In "trace" mode (see item 7 above), this should specify a file name for a 1D mod
 In "trace" mode, text files displaying the generated travel time grids will be placed here. In "nllgrid" mode, this should specify the directory where your precomputed NonLinLoc travel time grids live.
 
 10. Projection information.<br><br>
-This line specifies the PROJ4-type map projection to use in the location. It is important that the projection is consistent with the one used in NonLinLoc, should you be in "nllgrid" mode. Note however that NonLinLoc and PROJ4 have slightly different naming conventions.<br><br>
+This line specifies the PROJ4-type map projection (https://proj.org/development/quickstart.html) to use in the location. It is important that the projection is consistent with the one used in NonLinLoc, should you be in "nllgrid" mode. Note however that NonLinLoc and PROJ4 have slightly different naming conventions.<br><br>
 The format for this line is: `proj ellps lon0 lat0 rotA [latP1 latP2]` where:<br>
 `proj`: name of projection: "tmerc", "merc", "lcc", or "aeqd" (Transverse Mercator, Mercator, Lambert Conformal Conical, Azimuthal Equidistant)<br>
 `ellps`: name of reference ellipse, e.g. "WGS84", "GRS80", "clrk80", etc. (see PROJ4 documentation for more).<br>
@@ -92,15 +94,15 @@ The format for this line is: `proj ellps lon0 lat0 rotA [latP1 latP2]` where:<br
 The first number here sets a default Vp/Vs ratio to use in cases where the velocity model only specifies P-wave velocities. The second number is only required in "trace" mode and sets the minimum ray parameter to use. The default value is 0.0 which will allow refracted rays to be first arrivals in some cases.
 
 12. Travel time grid information: vertical.<br><br>
-In "trace" mode, this line lists the start(top), end(bottom), and interval(step) between travel time grid depth points (three numbers total, units of km). In "nllgrid mode", only two numbers are needed: the start(top) and end(bottom), and can be used to limit the memory requirements in cases where precomputed grids are larger than needed for the problem size. The start and end points should span the range of event depths of your dataset. 
+In "trace" mode, this line lists the start(top), end(bottom), and interval(step) between travel time grid depth points (three numbers total, units of km, positive down). In "nllgrid mode", only two numbers are needed: the start(top) and end(bottom), and can be used to limit the memory requirements in cases where precomputed grids are larger than needed for the problem size. The start and end points should span the range of possible event depths of your dataset. 
 
 13. Travel time grid information: lateral.<br><br>
-In "trace" mode, this line lists the start, end, and interval(step) between travel time grid horizontal offset points (three numbers total, units of km). In "nllgrid mode", only either two or four numbers are needed: the start and end points for horizontal offset, or for x and y coordinates separately (`xmin xmax ymin ymax`). Whether two or four numbers are needed depends on whether the grid defines a 1D or 3D velocity model. The start and end points should span the range of horizontal positions of your dataset.
+In "trace" mode, this line lists the start, end, and interval(step) between travel time grid horizontal offset points (three numbers total, units of km). In "nllgrid mode", only either two or four numbers are needed: the start and end points for horizontal offset, or for x and y coordinates separately (`xmin xmax ymin ymax`). Whether two or four numbers are needed depends on whether the grid defines a 1D or 3D velocity model. The start and end points should span the range of possible horizontal positions of your dataset.
 
 14. Event pair similarity parameters.<br><br>
 Three numbers total are required: `rmin delmax rmsmax`:<br>
 `rmin`: minimum cross-correlation coefficient (r) for differential times used in the computation of the GrowClust event-pair similarity coefficient.<br>
-`delmax: maximum station distance used for differential times used in the computation of the GrowClust event-pair similarity coefficient.<br>
+`delmax`: maximum station distance used for differential times used in the computation of the GrowClust event-pair similarity coefficient.<br>
 `rmsmax`: maximum root-mean-square (rms) differential time residual for a proposed cluster merger to be allowed during the relocation algorithm. This value can be adjusted up or down depending on the quality and geometry of your dataset; longer path lengths or lower quality data may need higher rmsmax values.
 
 15. Cross-correlation file threshold parameters.<br><br>
@@ -156,7 +158,7 @@ The first two lines correspond to the top layer, the next two to the second laye
 
 implies a linear velocity gradient between the depth points 0.0, 5.0, and 10.0 km.
 
-If instead one is using pre-computed travel time grids, these need to be in [NonLinLoc] (https://github.com/alomax/NonLinLoc) format with a consistent map projection to the one specified in the control file. These can be grids corresponding to 1D or 3D velocity models, and there should be one file for each station/phase combination where there is a differential time measurement.
+If instead one is using pre-computed travel time grids, these need to be in NonLinLoc (https://github.com/alomax/NonLinLoc) format with a consistent map projection to the one specified in the control file. These can be grids corresponding to 1D or 3D velocity models, and there should be one file for each station/phase combination where there is a differential time measurement.
 
 # Output Files
 
