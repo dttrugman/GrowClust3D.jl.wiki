@@ -92,10 +92,10 @@ The format for this line is: `proj ellps lon0 lat0 rotA [latP1 latP2]` where:<br
 The first number here sets a default Vp/Vs ratio to use in cases where the velocity model only specifies P-wave velocities. The second number is only required in "trace" mode and sets the minimum ray parameter to use. The default value is 0.0 which will allow refracted rays to be first arrivals in some cases.
 
 12. Travel time grid information: vertical.<br><br>
-In "trace" mode, this line lists the start(top), end(bottom), and interval(step) between travel time grid depth points (three numbers total). In "nllgrid mode", only two numbers are needed: the start(top) and end(bottom), and can be used to limit the memory requirements in cases where precomputed grids are larger than needed for the problem size.
+In "trace" mode, this line lists the start(top), end(bottom), and interval(step) between travel time grid depth points (three numbers total, units of km). In "nllgrid mode", only two numbers are needed: the start(top) and end(bottom), and can be used to limit the memory requirements in cases where precomputed grids are larger than needed for the problem size. The start and end points should span the range of event depths of your dataset. 
 
 13. Travel time grid information: lateral.<br><br>
-In "trace" mode, this line lists the start, end, and interval(step) between travel time grid horizontal offset points (three numbers total). In "nllgrid mode", only either two or four numbers are needed: the start and end points for horizontal offset, or for x and y coordinate separately. Whether two or four numbers are needed depends on whether the grid defines a 1D or 3D velocity model.
+In "trace" mode, this line lists the start, end, and interval(step) between travel time grid horizontal offset points (three numbers total, units of km). In "nllgrid mode", only either two or four numbers are needed: the start and end points for horizontal offset, or for x and y coordinates separately (`xmin xmax ymin ymax`). Whether two or four numbers are needed depends on whether the grid defines a 1D or 3D velocity model. The start and end points should span the range of horizontal positions of your dataset.
 
 14. Event pair similarity parameters.<br><br>
 Three numbers total are required: `rmin delmax rmsmax`:<br>
