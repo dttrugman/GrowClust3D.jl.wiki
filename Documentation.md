@@ -22,6 +22,10 @@ During this initial testing page (prior to peer review), GrowClust3D is an unreg
 
 Then GrowClust3D can be activated within a Julia script just like any other package.
 
+Once installed, please do run the test set to check your installation by running the suite of test problems:
+
+` pkg> test GrowClust3D`
+
 # Algorithm Control File
 
 This a text file that is used to specify the file paths and run parameters for GrowClust3D problem. The convention is to denote the file with a ".inp" extension. There are several example .inp files with different configurations listed in the `/examples` directory of the GitHub repository.
