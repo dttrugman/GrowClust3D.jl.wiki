@@ -49,16 +49,40 @@ This should be an integer, 1 or 2. Longitude and latitude information should be 
 4. File path to the input station list.
 
 5. Cross-correlation data formats.<br><br>
+This line has two numbers. The first should be "1", denoting that the cross-correlation file is in a standardized text format (more on that below). The second number indicates the sign convention for the differential times data. "12" means differential times are the travel time from event 1 minus the travel time from event 2. "21" is the opposite sign convention, event 2 minus event 1.<br><br>
+The expected format for the differential time data is as follows. It should contain a series of event pair lines followed by the corresponding differential time lines. Typically, there are several differential time lines following an event pair line. Each event pair line starts with a "#" and contains the two event IDs and an optional origin time adjustment tearm Each differential time line includes, in order: the station name, the differential time measurement, the cross correlation value, and the phase ID (P or S). There can be as many or as few differential times per event pair as you like, in any order.<br><br> 
+An example would be the following:<br><br>
+```
+#   956586   956621  0.000
+    PEA -0.05600 0.9300 P
+    PAH -0.05900 0.9300 P
+    WVA -0.06500 0.6900 P
+   SRVL -0.05900 0.8600 P
+   SRV2 -0.05600 0.7100 P
+    PEA -0.05200 0.9200 S
+    PAH -0.05600 0.9300 S
+    WVA -0.05600 0.9900 S
+#   956586   956790  0.000
+    PEA -0.13500 0.9000 P
+    PAH -0.15600 0.9300 P
+    ... etc.
+```
 
 6. File path to the cross-correlation data.
 
-7. Travel time table source.<br><br>
+7. Travel time table mode.<br><br>
+This should either be "trace" if you would like GrowClust3D to perform ray tracing with a 1D model (comparable to the original GrowClust software or "nllgrid" if you would like to use precomputed travel time grids from NonLinLoc. These modes will control the required information in some of the subsequent lines. 
 
-8. Velocity model information.<br><br>
+8. Velocity model name.<br><br>
+In "trace" mode (see item 7 above), this should specify a file name for a 1D model to ray trace. In "nllgrid" mode, this should be the name of the velocity model used by NonLinLoc to create the grids (this name is part of the default file extension).
 
 9. Travel time grid directory.<br><br>
+In "trace" mode, text files displaying the generated travel time grids will be placed here. In "nllgrid" mode, this should specify the directory where your precomputed NonLinLoc travel time grids live.
 
 10. Projection information.<br><br>
+This line specifies the map projection to use in the location. It is important that the projection is consistent with the one used in NonLinLoc, should you be in "nllgrid" mode.<br><br>
+The formate for this line is: `proj ellps lon0 lat0 rotA [latP1 latP2]` where:<br><br>
+`proj`: name of projection: "tmerc", "merc", "lcc", or "aeqd"
 
 11. Ray tracing information.<br><br>
 
