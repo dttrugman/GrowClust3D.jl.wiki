@@ -7,6 +7,10 @@ GrowClust3D is a new-and-improved Julia implementation of [GrowClust](https://do
 * the removal of array size constraints, which are now determined on the fly
 * the refinement of several program defaults and definitions to improve algorithm robustness
 * and more yet to come!
+<br>
+<img src="https://user-images.githubusercontent.com/8440464/169587182-c873eaa6-c618-4589-a5da-921805ea79e0.png" alt="GrowClust3D workflow" width="800"/>
+
+**Schematic workflow for GrowClust3D**
 
 The 3D relocation capabilities comes through integration and compatability with those produced by NonLinLoc (https://github.com/alomax/NonLinLoc), which allows for self-consistency between absolute and relative relocation estimates.
 
