@@ -80,21 +80,40 @@ In "trace" mode (see item 7 above), this should specify a file name for a 1D mod
 In "trace" mode, text files displaying the generated travel time grids will be placed here. In "nllgrid" mode, this should specify the directory where your precomputed NonLinLoc travel time grids live.
 
 10. Projection information.<br><br>
-This line specifies the map projection to use in the location. It is important that the projection is consistent with the one used in NonLinLoc, should you be in "nllgrid" mode.<br><br>
-The formate for this line is: `proj ellps lon0 lat0 rotA [latP1 latP2]` where:<br><br>
-`proj`: name of projection: "tmerc", "merc", "lcc", or "aeqd"
+This line specifies the PROJ4-type map projection to use in the location. It is important that the projection is consistent with the one used in NonLinLoc, should you be in "nllgrid" mode. Note however that NonLinLoc and PROJ4 have slightly different naming conventions.<br><br>
+The format for this line is: `proj ellps lon0 lat0 rotA [latP1 latP2]` where:<br>
+`proj`: name of projection: "tmerc", "merc", "lcc", or "aeqd" (Transverse Mercator, Mercator, Lambert Conformal Conical, Azimuthal Equidistant)<br>
+`ellps`: name of reference ellipse, e.g. "WGS84", "GRS80", "clrk80", etc. (see PROJ4 documentation for more).<br>
+`lon0` and `lat0`: center point for projection, should be near center of study region<br>
+`rotA`: rotation angle, should be 0 unless you would like to rotate the coordinate system<br>
+`latP1` and `latP2`: these are only required for a "lcc" projection and denote the two parallels 
 
 11. Ray tracing information.<br><br>
+The first number here sets a default Vp/Vs ratio to use in cases where the velocity model only specifies P-wave velocities. The second number is only required in "trace" mode and sets the minimum ray parameter to use. The default value is 0.0 which will allow refracted rays to be first arrivals in some cases.
 
 12. Travel time grid information: vertical.<br><br>
+In "trace" mode, this line lists the start(top), end(bottom), and interval(step) between travel time grid depth points (three numbers total). In "nllgrid mode", only two numbers are needed: the start(top) and end(bottom), and can be used to limit the memory requirements in cases where precomputed grids are larger than needed for the problem size.
 
 13. Travel time grid information: lateral.<br><br>
+In "trace" mode, this line lists the start, end, and interval(step) between travel time grid horizontal offset points (three numbers total). In "nllgrid mode", only either two or four numbers are needed: the start and end points for horizontal offset, or for x and y coordinate separately. Whether two or four numbers are needed depends on whether the grid defines a 1D or 3D velocity model.
 
-14. Cross-correlation parameters: part 1.<br><br>
+14. Event pair similarity parameters.<br><br>
+Three numbers total are required: `rmin delmax rmsmax`:<br>
+`rmin`: minimum cross-correlation coefficient (r) for differential times used in the computation of the GrowClust event-pair similarity coefficient.<br>
+`delmax: maximum station distance used for differential times used in the computation of the GrowClust event-pair similarity coefficient.<br>
+`rmsmax`: maximum root-mean-square (rms) differential time residual for a proposed cluster merger to be allowed during the relocation algorithm. This value can be adjusted up or down depending on the quality and geometry of your dataset; longer path lengths or lower quality data may need higher rmsmax values.
 
-15. Cross-correlation parameters: part 2.<br><br>
+15. Cross-correlation file threshold parameters.<br><br>
+Four numbers total are required: `rpsavgmin rmincut ngoodmin iponly`:<br>
+`rpsavgmin`: minimum desired average cross-correlation coefficient to keep event pair (set this to 0 to keep all in the input cross-correlation data file).<br>
+`rmincut`: minimum desired cross-correlation coefficient to keep a differential time observation (set this to 0 to keep all in the input cross-correlation data file)<br>
+`ngoodmin`: minimum number of differential time observations with cross-correlation coefficients greater than `rmin` to keep an event pair (set this to 0 to keep all in the input cross-correlation data file)<br>
+`iponly`: (0 or 2) keep both P and S-phase differential time, or (1) keep only P-phase
 
 16. Bootstrapping information.<br><br>
+Two numbers are required: `nboot nbranch_min`:<br>
+`nboot`: number of bootstrap iterations desired for event location uncertainty analysis (set to zero to skip this)<br>
+`nbranch_min`: minimum nbranch (number of events/cluster) to be output in cluster file
 
 17. Name/path of output catalog file.
 
@@ -163,6 +182,7 @@ The most important output file to understand is item (1). Each line of the file 
 # Running the Program
 
 For most users, Julia scripts listed in the `/examples` repository can be used with only minor (if any) modification. Each script consists of the Julia code that executes the same basic set of steps:
+* Defining some global program constants (these are parameters in grow_params.f90 of the Fortran release)
 * Reading in the algorithm control file and its parameters
 * Parsing and organizing input files (event and station lists, travel time data)
 * Implementing quality control and consistency checks
