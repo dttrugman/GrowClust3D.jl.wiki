@@ -38,6 +38,8 @@ Once you have a GrowClust3D script to run (e.g. `my_example.jl`) and an control 
 
 `julia my_example.jl example.inp`
 
+**Note:** Most users will want to copy and use the example .jl scripts from the example repository with little or no modification. The .inp files can then be used to tailor GrowClust3D to your dataset and specifications. 
+
 The control file needs to include the following information, in order. Comment lines are denoted with a leading "*" and are ignored, as are empty / blank lines. Most of the lines correspond to information analogous to the control files used by the original Fortran90 release. In numerical order, the lines should specify: 
 
 1. The input event list format.<br><br>
@@ -60,7 +62,7 @@ This should be an integer, 1 or 2. Longitude and latitude information should be 
 
 5. Cross-correlation data formats.<br><br>
 This line has two numbers. The first should be "1", denoting that the cross-correlation file is in a standardized text format (more on that below). The second number indicates the sign convention for the differential times data. "12" means differential times are the travel time from event 1 minus the travel time from event 2. "21" is the opposite sign convention, event 2 minus event 1.<br><br>
-The expected format for the differential time data is as follows. It should contain a series of event pair lines followed by the corresponding differential time lines. Typically, there are several differential time lines following an event pair line. Each event pair line starts with a "#" and contains the two event IDs and an optional origin time adjustment tearm Each differential time line includes, in order: the station name, the differential time measurement, the cross correlation value, and the phase ID (P or S). There can be as many or as few differential times per event pair as you like, in any order.<br><br> 
+The expected format for the differential time data is as follows. It should contain a series of event pair lines followed by the corresponding differential time lines. Typically, there are several differential time lines following an event pair line. Each event pair line starts with a "#" and contains the two event IDs and an optional origin time adjustment term. Each differential time line includes, in order: the station name, the differential time measurement, the cross correlation value, and the phase ID (P or S). There can be as many or as few differential times per event pair as you like, in any order.<br><br> 
 An example would be the following:<br><br>
 ```
 #   956586   956621  0.000
@@ -191,7 +193,7 @@ The most important output file to understand is item (1). Each line of the file 
 
 # Running the Program
 
-For most users, Julia scripts listed in the `examples/` repository can be used with only minor (if any) modification. Each script consists of the Julia code that executes the same basic set of steps:
+For most users, Julia scripts listed in the `examples/` repository can be copied and reused with only minor (if any) modification. Each script consists of the Julia code that executes the same basic set of steps:
 * Defining some global program constants (these are parameters in grow_params.f90 of the Fortran release)
 * Reading in the algorithm control file and its parameters
 * Parsing and organizing input files (event and station lists, travel time data)
