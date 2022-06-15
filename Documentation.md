@@ -20,7 +20,7 @@ If you use GrowClust3D in your work, please take care to cite our upcoming manus
 
 To use these codes, you will first need a [Julia installation](https://julialang.org/downloads/). GrowClust3D is a Julia package, with the present version written in from the v1.7.2 (Feb 6, 2022) stable release. If you are new to Julia, please take a look at the excellent [documentation](https://docs.julialang.org/en/v1/) and [tutorials](https://julialang.org/learning/tutorials/) to find out more: 
 
-During this initial testing page (prior to peer review), GrowClust3D is an unregistered package. However, the package can and its dependencies can still be installed using the Julia Pkg manager:
+While in a initial testing stage, GrowClust3D is an "unregistered" Julia package. However, the package can and its dependencies can still be installed using the Julia Pkg manager:
 
 `pkg> add https://github.com/dttrugman/GrowClust3D`
 
