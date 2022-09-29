@@ -240,7 +240,7 @@ Multithreading and Multiprocessing examples:
 
 In the first case above, I request 4 total threads. In the second, I request 10 processes (in addition to main). In either case, the user must request additional threads or processes to invoke parallelization.
 
-# Selecting Run Parameters For Your Dataset
+# Selecting Appropriate Run Parameters For Your Dataset
 
 While the examples and input files provided in the GitHub repository may work well for many use cases, sometimes the default parameters in the algorithm control file or Julia scripts may need modification in order to optimize performance. This often requires a bit of experimentation, running GrowClust multiple times with different parameters and inspecting the results in map view and cross-section, and looking at the statistics in the output log. When doing this, it helps to set `nboot` to zero for efficiency. 
 
