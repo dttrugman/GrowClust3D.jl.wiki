@@ -113,7 +113,7 @@ In "trace" mode, this line lists the start, end, and interval(step) between trav
 Three numbers total are required: `rmin delmax rmsmax`:<br>
 `rmin`: minimum cross-correlation coefficient (r) for differential times used in the computation of the GrowClust event-pair similarity coefficient.<br>
 `delmax`: maximum station distance used for differential times used in the computation of the GrowClust event-pair similarity coefficient.<br>
-`rmsmax`: maximum root-mean-square (rms) differential time residual for a proposed cluster merger to be allowed during the relocation algorithm. This value can be adjusted up or down depending on the quality and geometry of your dataset; longer path lengths or lower quality data may need higher rmsmax values.
+`rmsmax`: maximum root-mean-square (rms) differential time residual for a proposed cluster merger to be allowed during the relocation algorithm. This value can be adjusted up or down depending on the quality and geometry of your dataset; longer path lengths or lower quality data may need higher `rmsmax` values.
 
 15. Cross-correlation file threshold parameters.<br><br>
 Four numbers total are required: `rpsavgmin rmincut ngoodmin iponly`:<br>
@@ -239,3 +239,18 @@ Multithreading and Multiprocessing examples:
 `julia -p10 run_growclust3D-MP.jl example.nboot100.inp`
 
 In the first case above, I request 4 total threads. In the second, I request 10 processes (in addition to main). In either case, the user must request additional threads or processes to invoke parallelization.
+
+# Selecting Run Parameters For Your Dataset
+
+While the examples and input files provided in the GitHub repository may work well for many use cases, sometimes the default parameters in the algorithm control file or Julia scripts may need modification in order to optimize performance. This often requires a bit of experimentation, running GrowClust multiple times with different parameters and inspecting the results in map view and cross-section, and looking at the statistics in the output log. When doing this, it helps to set `nboot` to zero for efficiency. 
+
+Some general guidelines may be useful (though are not hard and fast rules):
+
+* If the relocation results still appear scattered, it can help to raise the minimum cross-correlation coefficient `rmincut` and/or `ngoodmin` which controls the number of quality differential times needed to use an event pair (where quality is defined by `rmin`). Fewer events will be relocated as these parameters are increased, but the benefit is that you are relying on higher-quality differential times.
+
+* Conversely, if the you are relocating too few events for your liking, you may decrease these parameters, or raise `rmsmax` to a higher value.
+
+* For datasets collected over larger study regions or with high input location uncertainty, raising the parameters `distmax`, `distmax2`, `hshiftmax`, and `vshiftmax` may be warranted. These appear at the top of the Julia run script, not in the algorithm control file.
+
+Good Luck! Feel free to reach out if you need help thinking through these choices; while I am of course busy I am keen to colloborate with users as time allows.
+ 
