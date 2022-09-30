@@ -248,7 +248,7 @@ Some general guidelines may be useful (though are not hard and fast rules):
 
 * If the relocation results still appear scattered, it can help to raise the minimum cross-correlation coefficient `rmincut` and/or `ngoodmin` which controls the number of quality differential times needed to use an event pair (where quality is defined by `rmin`). Fewer events will be relocated as these parameters are increased, but the benefit is that you are relying on higher-quality differential times.
 
-* Conversely, if the you are relocating too few events for your liking, you may decrease these parameters, or raise `rmsmax` to a higher value.
+* Conversely, if you are relocating too few events for your liking, you may decrease these parameters, or raise `rmsmax` to a higher value.
 
 * For datasets collected over larger study regions or with high input location uncertainty, raising the parameters `distmax`, `distmax2`, `hshiftmax`, and `vshiftmax` may be warranted. These appear at the top of the Julia run script, not in the algorithm control file.
 
