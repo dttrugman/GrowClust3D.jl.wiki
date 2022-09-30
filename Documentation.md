@@ -252,5 +252,5 @@ Some general guidelines may be useful (though are not hard and fast rules):
 
 * For datasets collected over larger study regions or with high input location uncertainty, raising the parameters `distmax`, `distmax2`, `hshiftmax`, and `vshiftmax` may be warranted. These appear at the top of the Julia run script, not in the algorithm control file.
 
-Good Luck! Feel free to reach out if you need help thinking through these choices; while I am of course busy I am keen to colloborate with users as time allows.
+Good Luck! Feel free to reach out if you need help thinking through these choices; while I am of course busy I am keen to collaborate with users as time allows.
  
