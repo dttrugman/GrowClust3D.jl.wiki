@@ -30,6 +30,8 @@ Once installed, please do run the test set to check your installation by running
 
 ` pkg> test GrowClust3D`
 
+**Note:** The GrowClust3D software was finalized using Julia v1.8. It is recommended to use this version or later; older versions may work but there can be compatibility issues with the packages GrowClust3D depends on. For example, Proj.jl requires v1.6 or later at present writing.
+
 # Algorithm Control File
 
 This a text file that is used to specify the file paths and run parameters for GrowClust3D problem. The convention is to denote the file with a ".inp" extension. There are several example .inp files with different configurations listed in the `/examples` directory of the GitHub repository.
