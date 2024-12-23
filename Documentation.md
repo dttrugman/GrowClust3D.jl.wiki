@@ -14,11 +14,13 @@ GrowClust3D is a new-and-improved Julia implementation of [GrowClust](https://do
 
 The 3D relocation capabilities comes through integration and compatability with those produced by NonLinLoc (https://github.com/alomax/NonLinLoc), which allows for self-consistency between absolute and relative relocation estimates.
 
-If you use GrowClust3D in your work, please take care to cite our upcoming manuscript: Trugman et al., *Seismological Research Letters* (2022). Full publication details will be updated after peer review.
+If you use GrowClust3D in your work, please take care to cite the following manuscript: 
+
+Daniel T. Trugman, Calum J. Chamberlain, Alexandros Savvaidis, Anthony Lomax; GrowClust3D.jl: A Julia Package for the Relative Relocation of Earthquake Hypocenters Using 3D Velocity Models. Seismological Research Letters 2022; 94 (1): 443–456. doi: [https://doi.org/10.1785/0220220193](https://doi.org/10.1785/0220220193)
 
 # Installation
 
-To use these codes, you will first need a [Julia installation](https://julialang.org/downloads/). GrowClust3D is a Julia package, with the present version written in from the v1.7.2 (Feb 6, 2022) stable release. If you are new to Julia, please take a look at the excellent [documentation](https://docs.julialang.org/en/v1/) and [tutorials](https://julialang.org/learning/tutorials/) to find out more: 
+To use these codes, you will first need a [Julia installation](https://julialang.org/downloads/). GrowClust3D is a Julia package;if you are new to Julia, please take a look at the excellent [documentation](https://docs.julialang.org/en/v1/) and [tutorials](https://julialang.org/learning/tutorials/) to find out more: 
 
 While in an initial testing stage, GrowClust3D is an "unregistered" Julia package. However, the package can and its dependencies can still be installed using the Julia Pkg manager:
 
